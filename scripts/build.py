@@ -21,6 +21,7 @@ for page in pages:
     canonical=ORIGIN+(path[:-10] if path.endswith('index.html') else path)
     body=(bodies[page['path']] if page['path'] in bodies else (ROOT/'src/pages'/page['source']).read_text()).replace('{{root}}',base)
     title=escape(page['title']); desc=escape(page['description'],quote=True)
+    pet_assets=f'<link rel="stylesheet" href="{base}assets/pet.css"><script src="{base}assets/pet.js" defer></script>' if path=='index.html' else ''
     html=f'''<!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,7 +32,7 @@ for page in pages:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&amp;family=Patrick+Hand&amp;family=ZCOOL+KuaiLe&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="{base}assets/site.css?v={asset_versions['site.css']}"><script src="{base}assets/site.js?v={asset_versions['site.js']}" defer></script>
+<link rel="stylesheet" href="{base}assets/site.css?v={asset_versions['site.css']}"><script src="{base}assets/site.js?v={asset_versions['site.js']}" defer></script>{pet_assets}
 </head><body>
 <a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site-header"><div class="shell nav"><a class="logo" href="{base}" aria-label="奇思妙想包 · 首页"><img class="brand-logo" src="{base}assets/qisimiaoxiangbao-logo.png" alt="奇思妙想包" width="1942" height="809" fetchpriority="high"></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航"><span></span><span></span><span></span></button><nav class="nav-links" id="site-nav" aria-label="主要导航">{nav}<a href="{base}#contact">联系我 ↗</a></nav></div></header>
@@ -46,7 +47,7 @@ urls=[ORIGIN+(p['path'][:-10] if p['path'].endswith('index.html') else p['path']
 dist=ROOT/'dist';dist.mkdir(exist_ok=True)
 for p in pages:
     target=dist/p['path'];target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/p['path'],target)
-for name in ['bao-marker-portrait-v2.png','contact-icons-LICENSE.txt','site.css','site.js','favicon.svg','backpack-icon-v2.svg','qisimiaoxiangbao-logo.png','project-book-closed.png','works-map.svg','campus-card-v2.svg','robot-duck-v3.svg']:
+for name in ['bao-marker-portrait-v2.png','contact-icons-LICENSE.txt','site.css','site.js','pet.css','pet.js','favicon.svg','backpack-icon-v2.svg','qisimiaoxiangbao-logo.png','project-book-closed.png','works-map.svg','campus-card-v2.svg','robot-duck-v3.svg']:
     (dist/'assets').mkdir(exist_ok=True);shutil.copy2(ROOT/'assets'/name,dist/'assets'/name)
 (dist/'assets/works').mkdir(parents=True,exist_ok=True)
 shutil.copytree(ROOT/'assets/works',dist/'assets/works',dirs_exist_ok=True)

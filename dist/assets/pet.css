@@ -1,0 +1,62 @@
+/* A small ink-and-paper companion for the home page. */
+.pet-section { padding-block: 90px 105px; background: var(--paper-deep); border-block: 2px solid var(--ink); }
+.pet-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(30px, 6vw, 90px); align-items: center; }
+.pet-intro h2 { font-family: var(--marker-font); font-size: clamp(2.7rem, 5vw, 5rem); line-height: 1.15; letter-spacing: -.03em; margin-bottom: 20px; }
+.pet-intro h2 span { position: relative; z-index: 0; }
+.pet-intro h2 span::after { content: ''; position: absolute; left: -3%; right: -4%; bottom: 5%; height: 20%; z-index: -1; background: var(--highlighter); transform: rotate(-2deg); }
+.pet-intro > p:not(.eyebrow) { max-width: 30ch; color: var(--soft-ink); font-size: 1.1rem; }
+.pet-doodle { display: inline-block; margin-top: 16px; color: var(--coral); font: 700 2rem var(--latin-font); transform: rotate(-7deg); }
+.pet-card { border: 3px solid var(--ink); border-radius: 7px 12px 8px 10px; background: var(--paper); box-shadow: 9px 10px 0 var(--ink); overflow: hidden; }
+.pet-stage { position: relative; display: grid; place-items: center; min-height: 280px; padding: 25px 20px 38px; background: #e2ecff; border-bottom: 2px dashed var(--ink); overflow: hidden; }
+.pet-stage::before { content: ''; position: absolute; width: 270px; height: 190px; border: 3px solid var(--ink); border-radius: 55% 45% 52% 48%; background: #f7edba; transform: rotate(-7deg); opacity: .65; }
+.pet-illustration { position: relative; width: min(230px, 72%); height: auto; overflow: visible; filter: drop-shadow(2px 3px 0 rgba(16,16,16,.1)); animation: pet-breathe 2.8s ease-in-out infinite; }
+.pet-head, .pet-body, .pet-ear { fill: #fffaf0; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.pet-body { fill: #ffc890; }
+.pet-inner-ear { fill: none; stroke: var(--coral); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.pet-tail, .pet-eye, .pet-mouth, .pet-whisker, .pet-paw { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.pet-nose { fill: var(--coral); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.pet-mouth-sad { display: none; }
+.pet-stage[data-mood="hungry"] .pet-mouth-smile { display: none; }
+.pet-stage[data-mood="hungry"] .pet-mouth-sad { display: block; }
+.pet-stage[data-mood="sleepy"] .pet-eye { transform: scaleY(.15); transform-origin: center 98px; }
+.pet-stage[data-mood="sleepy"] .pet-illustration { animation-duration: 4s; }
+.pet-stage.is-playing .pet-illustration { animation: pet-hop .45s ease-in-out 2; }
+.pet-star { position: absolute; z-index: 1; font-size: 2.4rem; color: var(--coral); line-height: 1; }
+.pet-star-one { left: 15%; top: 18%; transform: rotate(-18deg); }
+.pet-star-two { right: 16%; top: 30%; color: var(--blue); transform: rotate(14deg); }
+.pet-speech { position: absolute; right: 15px; bottom: 10px; left: 15px; margin: 0; text-align: center; font-size: 1rem; font-weight: 700; }
+.pet-details { padding: 25px clamp(18px, 4vw, 32px) 23px; }
+.pet-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; border-bottom: 2px solid var(--ink); margin-bottom: 18px; padding-bottom: 12px; }
+.pet-heading strong { font-family: var(--marker-font); font-size: 1.75rem; }
+.pet-heading span { color: var(--soft-ink); font-size: .94rem; }
+.pet-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.pet-stat > div { display: flex; justify-content: space-between; gap: 4px; font-size: .94rem; }
+.pet-stat output { font: 700 .95rem var(--latin-font); }
+.pet-stat meter { display: block; width: 100%; height: 14px; margin-top: 5px; accent-color: var(--coral); }
+.pet-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 24px; }
+.pet-actions button { min-height: 48px; border: 2px solid var(--ink); border-radius: 4px 7px 4px 6px; background: var(--highlighter); font-family: var(--marker-font); font-size: 1rem; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s ease, box-shadow .15s ease; }
+.pet-actions button:nth-child(2) { background: #dce6ff; }
+.pet-actions button:nth-child(3) { background: #ffd8cd; }
+.pet-actions button:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+.pet-actions button:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+.pet-actions button:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.pet-note { margin: 18px 0 0; color: var(--soft-ink); font-size: .85rem; line-height: 1.5; }
+@keyframes pet-breathe { 50% { transform: translateY(-5px) rotate(1deg); } }
+@keyframes pet-hop { 50% { transform: translateY(-16px) rotate(-5deg); } }
+@media (max-width: 760px) {
+  .pet-section { padding-block: 65px 75px; }
+  .pet-layout { grid-template-columns: 1fr; gap: 30px; }
+  .pet-intro > p:not(.eyebrow) { max-width: 45ch; }
+  .pet-doodle { display: none; }
+  .pet-card { box-shadow: 6px 7px 0 var(--ink); }
+  .pet-stage { min-height: 240px; }
+}
+@media (max-width: 400px) {
+  .pet-stats { gap: 8px; }
+  .pet-actions { gap: 6px; }
+  .pet-actions button { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pet-illustration, .pet-stage.is-playing .pet-illustration { animation: none; }
+  .pet-actions button { transition: none; }
+}
